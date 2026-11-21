@@ -1,0 +1,13 @@
+requests
+beautifulsoup4
+pandas
+Pillow
+selenium
+pyautogui
+click
+pycryptodome
+tqdm
+gtts
+psutil
+plyer
+chromedriver-binary

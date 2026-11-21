@@ -39,15 +39,17 @@ Each script does one job and runs on its own. Pick a script, install whatever li
 ## Tech stack
 
 - Python 3 (standard library for most scripts)
-- Third-party libraries used across the suite: `requests`, `beautifulsoup4`, `pandas`, `Pillow`, `selenium`, `pyautogui`, `click`, `pycryptodome`, `tqdm`, `gtts`, `chromedriver-binary`, `tkinter`
+- Third-party libraries used across the suite: `requests`, `beautifulsoup4`, `pandas`, `Pillow`, `selenium`, `pyautogui`, `click`, `pycryptodome`, `tqdm`, `gtts`, `psutil`, `plyer`, `chromedriver-binary`, `tkinter`
 
 ## How to run
 
-There is no `requirements.txt` in this repo — install only the libraries the script you want to run needs. To install the commonly used ones in one go:
+Install the libraries the scripts use:
 
 ```bash
-pip install requests beautifulsoup4 pandas Pillow selenium pyautogui click pycryptodome tqdm gtts
+pip install -r requirements.txt
 ```
+
+Each script is standalone, so you can also install only the library a single script needs — check its imports at the top of the file.
 
 Then run any script directly, for example:
 
