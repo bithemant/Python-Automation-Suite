@@ -60,6 +60,22 @@ python "Convert JSON to CSV.py"
 
 Each script is standalone — no setup or server needed. Some scripts ask for input when they run (for example a file path or a website URL).
 
+## Notes
+
+A few scripts need something set up first:
+
+- `Wifi Password Ejector.py` — Windows only. It reads saved Wi-Fi profiles with `netsh wlan show profiles`, so it will not work on macOS or Linux.
+- `Send Emails in Bulk From CSV File.py` — put a `credentials.txt` next to the script (your Gmail address on the first line, an app password on the second) and an `emails.csv` with the recipient addresses. It sends through Gmail's SMTP server (`smtp.gmail.com`, port 587).
+- `Snapshot of The Given Website.py` — pass the URL on the command line and it saves a full-page screenshot as `screenshot.png` in the current folder. It uses headless Chrome through Selenium, so Chrome and `chromedriver-binary` (in `requirements.txt`) are needed:
+
+```bash
+python "Snapshot of The Given Website.py" https://example.com
+```
+
+- `Currency Converter.py` — fetches live rates from fixer.io. The file contains the author's own API key, so replace the `access_key` value with your own fixer.io key before running it.
+- `Text To Speech.py` — reads `hello.txt` from the same folder, converts it to speech with gTTS and saves `voice.mp3`. It needs an internet connection.
+- `Create a simple stopwatch.py` — a Tkinter GUI app, so it needs a display and Tkinter available.
+
 ## Project structure
 
 ```
