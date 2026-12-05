@@ -36,6 +36,14 @@ Each script does one job and runs on its own. Pick a script, install whatever li
 | `Web Scrapping Youtube Comment.py` | Scrapes YouTube comments (Selenium) |
 | `Wifi Password Ejector.py` | Retrieves saved Wi-Fi passwords on the machine (Windows) |
 
+## Browse by task
+
+- **Files and folders:** `Convert JSON to CSV.py`, `Organized download folder with different categories.py`, `Python script to compress folders and files.py`, `Split Files Into Chunks.py`, `String search from multiple files.py`, `Image Watermarking.py`
+- **Web scraping and the web:** `Fetch all links from a given webpage.py`, `Find IMDB Ratings.py`, `Scrap and Download all images from the WEB Page.py`, `Web Scrapping Youtube Comment.py`, `Snapshot of The Given Website.py`, `Get the IP Address and Hostname of A Website.py`
+- **System utilities:** `Capture Screenshots At Regular Intervals of Time.py`, `Low Battery Notification.py`, `Wifi Password Ejector.py`, `Terminal Progress Bar.py`
+- **Everyday productivity:** `CLI Todo App.py`, `Create a simple stopwatch.py`, `Password Generator.py`, `Calculate Your Age.py`, `Decimal to Binary converter.py`, `Text To Speech.py`
+- **Communication and data:** `Send Emails in Bulk From CSV File.py`, `Currency Converter.py`, `Encrypt and Decrypt Texts.py`
+
 ## Tech stack
 
 - Python 3 (standard library for most scripts)
