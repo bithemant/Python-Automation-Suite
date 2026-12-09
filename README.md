@@ -84,6 +84,18 @@ python "Snapshot of The Given Website.py" https://example.com
 - `Text To Speech.py` — reads `hello.txt` from the same folder, converts it to speech with gTTS and saves `voice.mp3`. It needs an internet connection.
 - `Create a simple stopwatch.py` — a Tkinter GUI app, so it needs a display and Tkinter available.
 
+## Troubleshooting
+
+- `ModuleNotFoundError: No module named '...'` — a script needs a library that isn't installed. Install everything with `pip install -r requirements.txt`, or just the one library named in the error (each script lists its imports at the top of the file).
+- `Send Emails in Bulk From CSV File.py` fails to log in — Gmail rejects a normal account password for SMTP login. Use an app password (Google account → 2-Step Verification → App passwords) as the second line of `credentials.txt`.
+- `Currency Converter.py` returns an error or empty rates — the `access_key` in the file is the author's fixer.io key. Replace it with your own key from fixer.io.
+- `Snapshot of The Given Website.py` fails to start Chrome — it uses headless Chrome through Selenium, so Chrome must be installed and `chromedriver-binary` (in `requirements.txt`) must match your Chrome version; a version mismatch is the usual cause.
+- `Web Scrapping Youtube Comment.py` fails on startup — it hardcodes the ChromeDriver path `C:/Users/hp/Anaconda3/chromedriver.exe` and the output path `C:/Users/hp/Desktop/commentlist.csv`. Point both at locations on your own machine before running it.
+- `Create a simple stopwatch.py` won't open — it's a Tkinter GUI, so it needs a display. It won't run on a headless server or over plain SSH without X forwarding.
+- `Wifi Password Ejector.py` errors on macOS or Linux — it shells out to Windows `netsh wlan show profiles`, so it only works on Windows.
+- `Low Battery Notification.py` prints "No battery detected on this machine." — the machine (for example a desktop) has no battery for `psutil` to read. Nothing is wrong with the script.
+- `Text To Speech.py` fails with `FileNotFoundError` — it reads `hello.txt` from the same folder. Create that file with the text you want spoken, then run it again (it also needs internet for gTTS).
+
 ## Project structure
 
 ```
