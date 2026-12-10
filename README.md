@@ -68,6 +68,42 @@ python "Convert JSON to CSV.py"
 
 Each script is standalone — no setup or server needed. Some scripts ask for input when they run (for example a file path or a website URL).
 
+## Example runs
+
+A few scripts, run exactly as written:
+
+- `Password Generator.py` — prints a 16-character password made of letters, digits and punctuation, generated with `secrets` (no input needed):
+
+```bash
+python "Password Generator.py"
+# e.g. k7#Qw9!xZ2@Lp4&Mn
+```
+
+- `Convert JSON to CSV.py` — reads `input.json` from the same folder (a list of objects with `Name`, `age` and `birthyear` keys) and writes `output.csv` next to it:
+
+```bash
+python "Convert JSON to CSV.py"
+```
+
+- `CLI Todo App.py` — a Click app that keeps tasks in `todo.txt` in the same folder. Create that file first with `0` on its first line, then list, add and finish tasks with:
+
+```bash
+python "CLI Todo App.py" tasks
+python "CLI Todo App.py" add
+python "CLI Todo App.py" done
+```
+
+The `add` command prompts for the task text; `done` prompts for the task ID shown by `tasks`.
+
+- `Terminal Progress Bar.py` — batch-resizes the images in a folder, showing a tqdm progress bar as it goes. It prompts for the folder path and the target size, and saves the resized copies as `.jpg` files in a `resize/` subfolder inside that folder:
+
+```bash
+python "Terminal Progress Bar.py"
+# Enter Path to images : C:/Users/you/Pictures
+# Size Height , Width : 800,600
+# Resizing Completed!
+```
+
 ## Notes
 
 A few scripts need something set up first:
