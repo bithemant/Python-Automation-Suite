@@ -104,6 +104,32 @@ python "Terminal Progress Bar.py"
 # Resizing Completed!
 ```
 
+## File scripts: inputs and outputs
+
+Four file-handling scripts, with exactly what they read and write:
+
+- `Encrypt and Decrypt Texts.py` — pass the text as a command-line argument. It encrypts it with AES in CFB mode (pycryptodome) using the 16-byte key hardcoded in the file, decrypts it again in the same run to show the round trip, prints the key, IV, ciphertext and decrypted text, and writes the ciphertext (without the IV) to `encrypted.bin` in the current folder. Because the key is in the source, treat this as a learning demo, not a way to protect real secrets:
+
+```bash
+python "Encrypt and Decrypt Texts.py" "hello world"
+```
+
+- `Split Files Into Chunks.py` — pass a CSV (or `.txt`) file and the number of rows per chunk. It writes `split_file1`, `split_file2`, ... into a `file_split/` folder in the current directory, keeping the input's extension. Warning: if `file_split/` already exists, the script deletes it and everything in it before writing. It also uses `DataFrame.append`, which pandas removed in version 2.0, so it needs pandas 1.x as written:
+
+```bash
+python "Split Files Into Chunks.py" data.csv 100
+```
+
+- `String search from multiple files.py` — prompts for a text string and a folder path, then searches the files under that folder (including subfolders) and prints the path of a file containing the text. It opens files as text, so a binary file in the folder can stop it with a decode error:
+
+```bash
+python "String search from multiple files.py"
+# input text : TODO
+# path : C:/Users/you/project
+```
+
+- `Organized download folder with different categories.py` — sorts files by extension into category folders (`images`, `videos`, `musics`, `zip`, `documents`, `setup`, `programs`, `design`, and `others` for anything unmatched). Before running it, edit the hardcoded `E:\downloads` path at the top to your own downloads folder, and create a `download-sorting` folder next to it containing those category subfolders — the script moves files into `../download-sorting/<category>` but does not create the folders itself.
+
 ## Notes
 
 A few scripts need something set up first:
@@ -137,6 +163,7 @@ python "Snapshot of The Given Website.py" https://example.com
 ```
 Python-Automation-Suite/
 ├── README.md                  # This file
+├── requirements.txt           # Third-party libraries the scripts use
 ├── CLI Todo App.py
 ├── Calculate Your Age.py
 ├── Capture Screenshots At Regular Intervals of Time.py
