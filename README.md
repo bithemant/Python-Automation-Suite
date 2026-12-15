@@ -130,6 +130,39 @@ python "String search from multiple files.py"
 
 - `Organized download folder with different categories.py` — sorts files by extension into category folders (`images`, `videos`, `musics`, `zip`, `documents`, `setup`, `programs`, `design`, and `others` for anything unmatched). Before running it, edit the hardcoded `E:\downloads` path at the top to your own downloads folder, and create a `download-sorting` folder next to it containing those category subfolders — the script moves files into `../download-sorting/<category>` but does not create the folders itself.
 
+## Web, image and system scripts: inputs and outputs
+
+Four more scripts, with exactly what they read and write:
+
+- `Fetch all links from a given webpage.py` — prompts for a link, downloads the page with `requests`, collects the `href` of every `<a>` tag with BeautifulSoup, and appends only the first 10 links to `myLinks.txt` in the current folder (append mode, so repeated runs keep adding lines instead of overwriting). Note the scheme check as written only tests for `https`, so an `http://` address gets `https://` prepended to it — paste the bare domain or a full `https://` URL:
+
+```bash
+python "Fetch all links from a given webpage.py"
+# Enter Link: example.com
+```
+
+- `Capture Screenshots At Regular Intervals of Time.py` — takes screenshots with pyautogui in a loop until you stop it with Ctrl+C, saving each one as `HH_MM_SS.jpg` in the output folder (created if missing). Options: `-p/--path` for the folder (default `./images`), `-t/--type` for the unit (`h` hours or `m` minutes, default `h`) and `-f/--frequency` for how many screenshots per unit (default 1, so one per hour as shipped). The `s` (seconds) unit mentioned in the help text is not actually handled in the code — it falls through to the 1-second minimum interval:
+
+```bash
+python "Capture Screenshots At Regular Intervals of Time.py" -t m -f 2
+# one screenshot every 30 seconds, saved in ./images
+```
+
+- `Image Watermarking.py` — prompts for a folder path and a watermark image path, then watermarks every `.png` and `.jpg` file in that folder (lowercase extensions only) and saves the results under the same filenames in an `output/` subfolder it creates. The watermark is resized to a square 8% of the base image's width and pasted in the bottom-right corner, 20 pixels from each edge, using Pillow:
+
+```bash
+python "Image Watermarking.py"
+# Enter Folder Path:C:/Users/you/Pictures
+# Enter Watermark Path:C:/Users/you/logo.png
+```
+
+- `Python script to compress folders and files.py` — pass a file or folder path as the only argument. A folder is zipped recursively (every file under it, including subfolders) into `<folder>.zip` next to it, after printing the list of files it will include; a single file becomes `<file>.zip`. Entries are stored under the paths as walked, so pass a relative folder name if you do not want your local directory path baked into the archive:
+
+```bash
+python "Python script to compress folders and files.py" my-folder
+# creates my-folder.zip
+```
+
 ## Notes
 
 A few scripts need something set up first:
