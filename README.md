@@ -163,6 +163,51 @@ python "Python script to compress folders and files.py" my-folder
 # creates my-folder.zip
 ```
 
+## Utility scripts: inputs and outputs
+
+Four small utility scripts, with exactly what they ask for and print:
+
+- `Calculate Your Age.py` — prompts for your name and your age in years (not your date of birth), then prints that age converted to months and to days, counting leap years with `calendar.isleap`. Because it only knows your age in whole years, the month and day figures are approximate — they are worked out from today's date, not your birthday:
+
+```bash
+python "Calculate Your Age.py"
+# input your name: Hemant
+# input your age: 21
+# Hemant's age is 21 years or ... months or ... days
+```
+
+- `Decimal to Binary converter.py` — shows a two-option menu: `1` converts a decimal number to binary, `2` converts a binary number back to decimal. Any other menu choice (or a non-numeric entry) prints `please choose a valid option`. Use non-negative numbers — the decimal-to-binary path strips the `0b` prefix from Python's `bin()`, which does not handle a minus sign cleanly:
+
+```bash
+python "Decimal to Binary converter.py"
+# Choose an option:
+#  1. Decimal to binary
+#  2. Binary to decimal
+# Option: 1
+# Input your decimal number:
+# Decimal: 13
+# Binary: 1101
+```
+
+- `Get the IP Address and Hostname of A Website.py` — prompts for a website address and prints the hostname you typed plus the IP address `socket.gethostbyname` resolves it to. Type the bare hostname (for example `example.com`), not a full `https://` URL — an address it cannot resolve prints `Invalid Hostname` with the socket error instead of crashing:
+
+```bash
+python "Get the IP Address and Hostname of A Website.py"
+# Please enter website address(URL):example.com
+# Hostname: example.com
+# IP: <the resolved IP address>
+```
+
+- `Low Battery Notification.py` — watches the laptop battery with `psutil` and shows a desktop notification (via `plyer`, falling back to the console) when the charge drops to or below the threshold while the charger is unplugged. It alerts once per drop, and only again after the charger is plugged in or the charge rises above the threshold. Options: `--threshold` for the alert percent (default 20), `--interval` for seconds between checks (default 60) and `--once` to check a single time and exit. Stop the watcher with Ctrl+C:
+
+```bash
+python "Low Battery Notification.py" --once
+# Battery: 82% | Charging
+
+python "Low Battery Notification.py" --threshold 30 --interval 30
+# checks every 30 seconds, alerts at 30% or below while unplugged
+```
+
 ## Notes
 
 A few scripts need something set up first:
