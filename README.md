@@ -208,6 +208,43 @@ python "Low Battery Notification.py" --threshold 30 --interval 30
 # checks every 30 seconds, alerts at 30% or below while unplugged
 ```
 
+## Web and communication scripts: inputs and outputs
+
+Four more scripts, with exactly what they ask for and write:
+
+- `Find IMDB Ratings.py` — prompts for the folder holding your film files, treats every file in that folder as a film (using the filename without its extension as the title), searches IMDb for each title with `requests` + BeautifulSoup, and writes the matches to `film_ratings.csv` in the current folder with `Film Name`, `Rating` and `Genre` columns. A title can produce more than one row if several search results contain it, and a film with no matching result is simply left out. It scrapes IMDb's search-page HTML (the `lister-item-content` markup), so it breaks if IMDb changes that page structure:
+
+```bash
+python "Find IMDB Ratings.py"
+# Enter the path where your films are: C:/Users/you/films
+# writes film_ratings.csv
+```
+
+- `Scrap and Download all images from the WEB Page.py` — prompts for the path to your ChromeDriver executable and a page URL, loads the page in Chrome through Selenium, collects every `<img src>` on the page, and downloads them into an `output/` folder in the current directory as `1.jpg`, `2.png`, and so on (the extension is guessed from the image URL, defaulting to `.jpg`). Images that fail to download are skipped silently. Two things to know as written: it waits a fixed 60 seconds before downloading, and it passes the driver path with Selenium's old `executable_path` argument, which Selenium 4 removed — use Selenium 3 or update that line. The `output\` path separator also makes it Windows-oriented:
+
+```bash
+python "Scrap and Download all images from the WEB Page.py"
+# Enter Path : C:/path/to/chromedriver.exe
+# Enter URL : https://example.com
+# Download Complete!!
+```
+
+- `Send Emails in Bulk From CSV File.py` — reads your Gmail address and app password from the first two lines of `credentials.txt`, logs in to `smtp.gmail.com:587` with STARTTLS, and sends one message to each address in `emails.csv` (first space-separated field of each row). The subject (`Welcome to Python`) and body are hardcoded in the script, so edit those two variables before sending anything of your own. Note the `s.send_message(...)` call as written passes its arguments in the wrong order for `smtplib` (the message object must come first), so fix that line to `s.send_message(message, email_address, email[0])` before relying on it:
+
+```bash
+python "Send Emails in Bulk From CSV File.py"
+# login
+# Send To someone@example.com
+# sent
+```
+
+- `Text To Speech.py` — reads `hello.txt` from the current folder, converts the whole file to English speech with gTTS at normal speed, saves it as `voice.mp3`, and then tries to open/play that file with `os.system("voice.mp3")`, which relies on your operating system having a default player for `.mp3` files. It needs an internet connection, since gTTS calls Google's speech service:
+
+```bash
+python "Text To Speech.py"
+# reads hello.txt, writes voice.mp3
+```
+
 ## Notes
 
 A few scripts need something set up first:
