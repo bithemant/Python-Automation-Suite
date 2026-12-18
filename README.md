@@ -245,6 +245,40 @@ python "Text To Speech.py"
 # reads hello.txt, writes voice.mp3
 ```
 
+## More scripts: inputs and outputs
+
+Four more scripts, with exactly what they ask for and print:
+
+- `Currency Converter.py` — fetches the latest rates from fixer.io as soon as it starts (before it asks anything), then prompts for one conversion as `<amount> <from> <to>`, for example `100 USD INR`. Type `SHOW` (uppercase) to print the built-in list of currency codes and be prompted again, or `Q` to quit. The amount must be a whole number — the script runs it through `int()` — while the currency codes are uppercased for you, so `100 usd inr` works. It prints the converted amount rounded to two decimals and then exits; run it again for another conversion. An unknown currency code prints `You seem to have inputted wrongly, retry!` and prompts once more. Replace the `access_key` value in the file with your own fixer.io key before running it:
+
+```bash
+python "Currency Converter.py"
+# Please specify the amount of currency to convert, from currency, to currency (with space in between).
+# 100 USD INR
+# 100.0 of currency USD amounts to <converted amount> of currency INR today
+```
+
+- `Create a simple stopwatch.py` — opens a small Tkinter window titled `Stopwatch` showing `Ready!`, with `Start`, `Stop` and `Reset` buttons (`Stop` and `Reset` start out disabled). `Start` begins counting up once per second in `HH:MM:SS` format and disables itself while running; `Stop` freezes the display; `Reset` puts the counter back to `00:00:00`, whether the stopwatch is running or stopped. There is no lap or split feature, and the resolution is one second. It needs a display and Tkinter available:
+
+```bash
+python "Create a simple stopwatch.py"
+# opens the Stopwatch window; click Start
+```
+
+- `Web Scrapping Youtube Comment.py` — opens one hardcoded YouTube video in Chrome through Selenium, scrolls down, waits a fixed 5 seconds for comments to load, scrolls further, then collects each comment's author and text and writes them to a CSV file with `Author` and `Comment` columns. As written, three things are hardcoded to the author's machine and must be edited before it will run elsewhere: the ChromeDriver path (`C:/Users/hp/Anaconda3/chromedriver.exe`), the video URL, and the output path (`C:/Users/hp/Desktop/commentlist.csv`). It also uses Selenium's old `find_elements_by_xpath`, which Selenium 4 removed, so use Selenium 3 or update those two lines. Only the comments loaded by the two scrolls are collected:
+
+```bash
+python "Web Scrapping Youtube Comment.py"
+# writes commentlist.csv with Author,Comment columns
+```
+
+- `Wifi Password Ejector.py` — Windows only, no input needed. It lists the Wi-Fi profiles saved on the machine with `netsh wlan show profiles`, asks `netsh` for each profile's key in clear text, and prints one line per network: the profile name padded to 30 characters, a `|`, and its saved password (blank if the profile has no key, for example an open network). It only reads profiles already saved on your own machine, and it will not work on macOS or Linux:
+
+```bash
+python "Wifi Password Ejector.py"
+# <profile name>                |  <saved password>
+```
+
 ## Notes
 
 A few scripts need something set up first:
