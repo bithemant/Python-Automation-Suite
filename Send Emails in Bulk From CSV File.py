@@ -5,8 +5,8 @@ import smtplib
 
 def get_credentials(filepath):
     with open("credentials.txt", "r") as f:
-        email_address = f.readline()
-        email_pass = f.readline()
+        email_address = f.readline().strip()
+        email_pass = f.readline().strip()
     return (email_address, email_pass)
 
 
@@ -40,7 +40,7 @@ def send_mail():
     with open("emails.csv", newline="") as csvfile:
         spamreader = csv.reader(csvfile, delimiter=" ", quotechar="|")
         for email in spamreader:
-            s.send_message(email_address, email[0], message)
+            s.send_message(message, email_address, email[0])
             print("Send To " + email[0])
 
     # terminating the session

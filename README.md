@@ -229,7 +229,7 @@ python "Scrap and Download all images from the WEB Page.py"
 # Download Complete!!
 ```
 
-- `Send Emails in Bulk From CSV File.py` — reads your Gmail address and app password from the first two lines of `credentials.txt`, logs in to `smtp.gmail.com:587` with STARTTLS, and sends one message to each address in `emails.csv` (first space-separated field of each row). The subject (`Welcome to Python`) and body are hardcoded in the script, so edit those two variables before sending anything of your own. Note the `s.send_message(...)` call as written passes its arguments in the wrong order for `smtplib` (the message object must come first), so fix that line to `s.send_message(message, email_address, email[0])` before relying on it:
+- `Send Emails in Bulk From CSV File.py` — reads your Gmail address and app password from the first two lines of `credentials.txt`, logs in to `smtp.gmail.com:587` with STARTTLS, and sends one message to each address in `emails.csv` (first space-separated field of each row). The subject (`Welcome to Python`) and body are hardcoded in the script, so edit those two variables before sending anything of your own. The credential lines are stripped of their trailing newlines before login:
 
 ```bash
 python "Send Emails in Bulk From CSV File.py"
