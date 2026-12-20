@@ -134,7 +134,7 @@ python "String search from multiple files.py"
 
 Four more scripts, with exactly what they read and write:
 
-- `Fetch all links from a given webpage.py` — prompts for a link, downloads the page with `requests`, collects the `href` of every `<a>` tag with BeautifulSoup, and appends only the first 10 links to `myLinks.txt` in the current folder (append mode, so repeated runs keep adding lines instead of overwriting). Note the scheme check as written only tests for `https`, so an `http://` address gets `https://` prepended to it — paste the bare domain or a full `https://` URL:
+- `Fetch all links from a given webpage.py` — prompts for a link, downloads the page with `requests`, collects the `href` of every `<a>` tag with BeautifulSoup, and appends only the first 10 links to `myLinks.txt` in the current folder (append mode, so repeated runs keep adding lines instead of overwriting). A full `http://` or `https://` address is used as typed; a bare domain gets `https://` prepended:
 
 ```bash
 python "Fetch all links from a given webpage.py"

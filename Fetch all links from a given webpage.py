@@ -2,7 +2,7 @@ import requests as rq
 from bs4 import BeautifulSoup
 
 url = input("Enter Link: ")
-if ("https" or "http") in url:
+if url.startswith(("http://", "https://")):
     data = rq.get(url)
 else:
     data = rq.get("https://" + url)
