@@ -79,7 +79,7 @@ python "Password Generator.py"
 # e.g. k7#Qw9!xZ2@Lp4&Mn
 ```
 
-- `Convert JSON to CSV.py` — reads `input.json` from the same folder (a list of objects with `Name`, `age` and `birthyear` keys) and writes `output.csv` next to it:
+- `Convert JSON to CSV.py` — reads `input.json` from the same folder (a list of objects) and writes `output.csv` next to it. The CSV columns are taken from the objects' keys in the order they first appear, missing keys are left blank, and values containing commas or quotes are quoted so they stay in one column:
 
 ```bash
 python "Convert JSON to CSV.py"
