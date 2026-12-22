@@ -4,7 +4,7 @@ try:
         raise ValueError
     if menu == 1:
         dec = int(input("Input your decimal number:\nDecimal: "))
-        print("Binary: {}".format(bin(dec)[2:]))
+        print("Binary: {}{}".format("-" if dec < 0 else "", bin(abs(dec))[2:]))
     elif menu == 2:
         binary = input("Input your binary number:\n Binary: ")
         print("Decimal: {}".format(int(binary, 2)))

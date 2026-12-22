@@ -176,7 +176,7 @@ python "Calculate Your Age.py"
 # Hemant's age is 21 years or ... months or ... days
 ```
 
-- `Decimal to Binary converter.py` — shows a two-option menu: `1` converts a decimal number to binary, `2` converts a binary number back to decimal. Any other menu choice (or a non-numeric entry) prints `please choose a valid option`. Use non-negative numbers — the decimal-to-binary path strips the `0b` prefix from Python's `bin()`, which does not handle a minus sign cleanly:
+- `Decimal to Binary converter.py` — shows a two-option menu: `1` converts a decimal number to binary, `2` converts a binary number back to decimal. Any other menu choice (or a non-numeric entry) prints `please choose a valid option`. Negative numbers keep their sign in both directions (for example `-5` converts to `-101`, and `-101` converts back to `-5`):
 
 ```bash
 python "Decimal to Binary converter.py"
