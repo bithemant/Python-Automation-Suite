@@ -30,24 +30,15 @@ class Split_Files:
             spliting the input csv/txt file according to the index provided
         '''
         data = pd.read_csv(self.file_name, header=None)
-        data.index += 1
 
-        split_frame = pd.DataFrame()
-        output_file = f"{self.directory}/split_file{self.file_number}{self.file_extension}"
-
-        for i in range(1, len(data)+1):
-            split_frame = split_frame.append(data.iloc[i-1])
-            if i % self.split == 0:
-                output_file = f"{self.directory}/split_file{self.file_number}{self.file_extension}"
-                if self.file_extension == '.txt':
-                    split_frame.to_csv(output_file, header=False, index=False, sep=' ')
-                else:
-                    split_frame.to_csv(output_file, header=False, index=False)
-                split_frame.drop(split_frame.index, inplace=True)
-                self.file_number += 1
-        if not split_frame.empty:
+        for start in range(0, len(data), self.split):
+            chunk = data.iloc[start:start + self.split]
             output_file = f"{self.directory}/split_file{self.file_number}{self.file_extension}"
-            split_frame.to_csv(output_file, header=False, index=False)
+            if self.file_extension == '.txt':
+                chunk.to_csv(output_file, header=False, index=False, sep=' ')
+            else:
+                chunk.to_csv(output_file, header=False, index=False)
+            self.file_number += 1
 
 if __name__ == '__main__':
     file, split_number = sys.argv[1], sys.argv[2]

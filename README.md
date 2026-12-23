@@ -114,7 +114,7 @@ Four file-handling scripts, with exactly what they read and write:
 python "Encrypt and Decrypt Texts.py" "hello world"
 ```
 
-- `Split Files Into Chunks.py` — pass a CSV (or `.txt`) file and the number of rows per chunk. It writes `split_file1`, `split_file2`, ... into a `file_split/` folder in the current directory, keeping the input's extension. Warning: if `file_split/` already exists, the script deletes it and everything in it before writing. It also uses `DataFrame.append`, which pandas removed in version 2.0, so it needs pandas 1.x as written:
+- `Split Files Into Chunks.py` — pass a CSV (or `.txt`) file and the number of rows per chunk. It writes `split_file1`, `split_file2`, ... into a `file_split/` folder in the current directory, keeping the input's extension. Warning: if `file_split/` already exists, the script deletes it and everything in it before writing. Chunks are sliced with `iloc`, so it works on pandas 2.x (the old `DataFrame.append` loop was removed in pandas 2.0), and a final partial chunk is written with the same separator as the full chunks:
 
 ```bash
 python "Split Files Into Chunks.py" data.csv 100
