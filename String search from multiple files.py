@@ -1,26 +1,24 @@
 import os
 text = input("input text : ")
 path = input("path : ")
-# os.chdir(path)
+
+
 def getfiles(path):
-    f = 0
-    os.chdir(path)
-    files = os.listdir()
-    # print(files)
-    for file_name in files:
-        abs_path = os.path.abspath(file_name)
-        if os.path.isdir(abs_path):
-            getfiles(abs_path)
-        if os.path.isfile(abs_path):
-            f = open(file_name, "r")
-            if text in f.read():
-                f = 1
+    for root, _dirs, files in os.walk(path):
+        for file_name in files:
+            file_path = os.path.join(root, file_name)
+            try:
+                with open(file_path, "r", encoding="utf-8") as f:
+                    found = text in f.read()
+            except (UnicodeDecodeError, OSError):
+                # Skip binary or unreadable files instead of crashing.
+                continue
+            if found:
                 print(text + " found in ")
-                final_path = os.path.abspath(file_name)
-                print(final_path)
+                print(os.path.abspath(file_path))
                 return True
-    if f == 1:
-        print(text + " not found! ")
-        return False
+    print(text + " not found! ")
+    return False
+
 
 getfiles(path)

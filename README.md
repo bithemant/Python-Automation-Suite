@@ -120,7 +120,7 @@ python "Encrypt and Decrypt Texts.py" "hello world"
 python "Split Files Into Chunks.py" data.csv 100
 ```
 
-- `String search from multiple files.py` — prompts for a text string and a folder path, then searches the files under that folder (including subfolders) and prints the path of a file containing the text. It opens files as text, so a binary file in the folder can stop it with a decode error:
+- `String search from multiple files.py` — prompts for a text string and a folder path, then searches the files under that folder (including subfolders) and prints the path of the first file containing the text, or `<text> not found!` if none does. Binary or unreadable files are skipped instead of stopping the search with a decode error:
 
 ```bash
 python "String search from multiple files.py"
