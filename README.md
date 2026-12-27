@@ -104,6 +104,8 @@ python "Terminal Progress Bar.py"
 # Resizing Completed!
 ```
 
+Resizing uses Pillow's `Image.Resampling.LANCZOS` filter, so it works on Pillow 10 and later (the old `Image.ANTIALIAS` name was removed there).
+
 ## File scripts: inputs and outputs
 
 Four file-handling scripts, with exactly what they read and write:
