@@ -1,10 +1,15 @@
-import requests 
+import os
+import requests
 import json
 import sys
 from pprint import pprint
 
-# The below 4 lines bring out the value of currency from the api at fixer.io.  I had to register there, the key is unique to me.
-url = "http://data.fixer.io/api/latest?access_key=33ec7c73f8a4eb6b9b5b5f95118b2275"
+# The fixer.io API key comes from the FIXER_API_KEY environment variable,
+# so no personal key is stored in this file. Register at fixer.io for a key.
+api_key = os.environ.get("FIXER_API_KEY")
+if not api_key:
+    sys.exit("Set the FIXER_API_KEY environment variable to your fixer.io API key first.")
+url = f"http://data.fixer.io/api/latest?access_key={api_key}"
 data = requests.get(url).text
 data2 = json.loads(data) #brings whether request was successful,timestamp etc
 fx = data2["rates"]

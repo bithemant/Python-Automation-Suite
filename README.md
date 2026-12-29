@@ -251,7 +251,7 @@ python "Text To Speech.py"
 
 Four more scripts, with exactly what they ask for and print:
 
-- `Currency Converter.py` — fetches the latest rates from fixer.io as soon as it starts (before it asks anything), then prompts for one conversion as `<amount> <from> <to>`, for example `100 USD INR`. Type `SHOW` (uppercase) to print the built-in list of currency codes and be prompted again, or `Q` to quit. The amount must be a whole number — the script runs it through `int()` — while the currency codes are uppercased for you, so `100 usd inr` works. It prints the converted amount rounded to two decimals and then exits; run it again for another conversion. An unknown currency code prints `You seem to have inputted wrongly, retry!` and prompts once more. Replace the `access_key` value in the file with your own fixer.io key before running it:
+- `Currency Converter.py` — fetches the latest rates from fixer.io as soon as it starts (before it asks anything), then prompts for one conversion as `<amount> <from> <to>`, for example `100 USD INR`. Type `SHOW` (uppercase) to print the built-in list of currency codes and be prompted again, or `Q` to quit. The amount must be a whole number — the script runs it through `int()` — while the currency codes are uppercased for you, so `100 usd inr` works. It prints the converted amount rounded to two decimals and then exits; run it again for another conversion. An unknown currency code prints `You seem to have inputted wrongly, retry!` and prompts once more. Set the `FIXER_API_KEY` environment variable to your own fixer.io key before running it — the script exits with a message naming the variable when it is not set:
 
 ```bash
 python "Currency Converter.py"
@@ -293,7 +293,7 @@ A few scripts need something set up first:
 python "Snapshot of The Given Website.py" https://example.com
 ```
 
-- `Currency Converter.py` — fetches live rates from fixer.io. The file contains the author's own API key, so replace the `access_key` value with your own fixer.io key before running it.
+- `Currency Converter.py` — fetches live rates from fixer.io. It reads the API key from the `FIXER_API_KEY` environment variable, so set that to your own fixer.io key before running it; no key is stored in the file.
 - `Text To Speech.py` — reads `hello.txt` from the same folder, converts it to speech with gTTS and saves `voice.mp3`. It needs an internet connection.
 - `Create a simple stopwatch.py` — a Tkinter GUI app, so it needs a display and Tkinter available.
 
@@ -301,7 +301,7 @@ python "Snapshot of The Given Website.py" https://example.com
 
 - `ModuleNotFoundError: No module named '...'` — a script needs a library that isn't installed. Install everything with `pip install -r requirements.txt`, or just the one library named in the error (each script lists its imports at the top of the file).
 - `Send Emails in Bulk From CSV File.py` fails to log in — Gmail rejects a normal account password for SMTP login. Use an app password (Google account → 2-Step Verification → App passwords) as the second line of `credentials.txt`.
-- `Currency Converter.py` returns an error or empty rates — the `access_key` in the file is the author's fixer.io key. Replace it with your own key from fixer.io.
+- `Currency Converter.py` exits saying to set `FIXER_API_KEY`, or returns an error or empty rates — set `FIXER_API_KEY` to your own key from fixer.io before running it.
 - `Snapshot of The Given Website.py` fails to start Chrome — it uses headless Chrome through Selenium, so Chrome must be installed and `chromedriver-binary` (in `requirements.txt`) must match your Chrome version; a version mismatch is the usual cause.
 - `Web Scrapping Youtube Comment.py` fails on startup — it hardcodes the ChromeDriver path `C:/Users/hp/Anaconda3/chromedriver.exe` and the output path `C:/Users/hp/Desktop/commentlist.csv`. Point both at locations on your own machine before running it.
 - `Create a simple stopwatch.py` won't open — it's a Tkinter GUI, so it needs a display. It won't run on a headless server or over plain SSH without X forwarding.
