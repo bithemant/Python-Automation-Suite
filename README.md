@@ -85,7 +85,7 @@ python "Password Generator.py"
 python "Convert JSON to CSV.py"
 ```
 
-- `CLI Todo App.py` — a Click app that keeps tasks in `todo.txt` in the same folder. Create that file first with `0` on its first line, then list, add and finish tasks with:
+- `CLI Todo App.py` — a Click app that keeps tasks in `todo.txt` in the same folder (the file is created automatically on the first `add`, so there is nothing to set up first). List, add and finish tasks with:
 
 ```bash
 python "CLI Todo App.py" tasks
