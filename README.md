@@ -260,7 +260,7 @@ python "Currency Converter.py"
 # 100.0 of currency USD amounts to <converted amount> of currency INR today
 ```
 
-- `Create a simple stopwatch.py` — opens a small Tkinter window titled `Stopwatch` showing `Ready!`, with `Start`, `Stop` and `Reset` buttons (`Stop` and `Reset` start out disabled). `Start` begins counting up once per second in `HH:MM:SS` format and disables itself while running; `Stop` freezes the display; `Reset` puts the counter back to `00:00:00`, whether the stopwatch is running or stopped. There is no lap or split feature, and the resolution is one second. It needs a display and Tkinter available:
+- `Create a simple stopwatch.py` — opens a small Tkinter window titled `Stopwatch` showing `Ready!`, with `Start`, `Stop` and `Reset` buttons (`Stop` and `Reset` start out disabled). `Start` begins counting up once per second in `HH:MM:SS` format and disables itself while running; `Stop` freezes the display; `Reset` puts the counter back to `00:00:00`, whether the stopwatch is running or stopped. The hours keep counting past 24 (for example `25:00:00`) instead of wrapping back to `00:00:00`. There is no lap or split feature, and the resolution is one second. It needs a display and Tkinter available:
 
 ```bash
 python "Create a simple stopwatch.py"

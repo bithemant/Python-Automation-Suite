@@ -1,5 +1,4 @@
 import tkinter as Tkinter
-from datetime import datetime
 counter = 0
 running = False
 
@@ -12,9 +11,11 @@ def counter_label(label):
             if counter == 0:
                 display = 'Ready!'
             else:
-                tt = datetime.utcfromtimestamp(counter)
-                string = tt.strftime('%H:%M:%S')
-                display = string
+                # Format the elapsed seconds directly so the hours keep
+                # counting past 24 instead of wrapping to 00:00:00.
+                hours, remainder = divmod(counter, 3600)
+                minutes, seconds = divmod(remainder, 60)
+                display = '%02d:%02d:%02d' % (hours, minutes, seconds)
 
             label['text'] = display
 
